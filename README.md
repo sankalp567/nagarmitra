@@ -9,7 +9,7 @@ An agentic civic issue resolver for the Gandhinagar Municipal Corporation. Citiz
 
 ---
 ## Certificate
-![VIbe2Ship Certificate](certificate.pdf)
+![VIbe2Ship Certificate](certificate.jpg)
 
 ---
 
