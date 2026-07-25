@@ -8,6 +8,10 @@ An agentic civic issue resolver for the Gandhinagar Municipal Corporation. Citiz
 **Submitted by:** Sankalp Turankar | IIT Gandhinagar | sankalp.turankar@iitgn.ac.in
 
 ---
+## Certificate
+![VIbe2Ship Certificate](certificate.pdf)
+
+---
 
 ## Screenshots
 
