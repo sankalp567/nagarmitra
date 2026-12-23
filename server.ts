@@ -103,6 +103,7 @@ import firebaseConfig from "./firebase-applet-config.json";
 import { applySecurityMiddleware } from "./server/security";
 import { 
   ai,
+  callGeminiAdaptive,
   analyzeIssueImage, 
   generateEscalationNotice, 
   generateSystemicBulletin, 
@@ -494,13 +495,12 @@ async function startServer() {
         });
       }
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-1.5-flash',
+      const { response } = await callGeminiAdaptive(ai, {
         contents: message || "",
         config: {
           systemInstruction: 'You are NagarMitra, a civic assistant for Gandhinagar Municipal Corporation (GMC). Help citizens with: filing civic complaints, GMC department responsibilities, RTI Act 2005 rights and procedures, SWAGAT 2.0 and CPGRAMS escalation processes, ward office contacts, and municipal bylaws. Be concise, factual, and cite sources when available. Always reply in the same language the user used (Hindi, Gujarati, or English).',
         }
-      });
+      }, ['gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest']);
 
       const reply = response.text || "";
       const sources = response.candidates?.[0]?.groundingMetadata?.groundingChunks

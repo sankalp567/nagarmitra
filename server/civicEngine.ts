@@ -146,7 +146,7 @@ export function getOfficerForDepartment(department: string): string {
 }
 
 // General purpose helper for querying Gemini with a short per-call retry with 2s backoff (max 2 retries)
-async function callGeminiAdaptive(
+export async function callGeminiAdaptive(
   aiClient: any,
   params: {
     contents: any;
